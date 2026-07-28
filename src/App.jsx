@@ -6,6 +6,8 @@ import { Provider } from "react-redux";
 import store from "@/lib/store";
 import NotFound from "@/components/subject/not-found";
 import { Toaster } from "react-hot-toast";
+import { AuthProvider } from "@/context/AuthContext";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
 
 // Lazy loaded components
 const AuthLayout = lazy(() => import("@/layouts/auth-layout.jsx"));
@@ -95,13 +97,16 @@ function AppRoutes({ loadingBarRef }) {
       <TitleManager />
       <Suspense fallback={<div className="flex items-center justify-center h-screen text-xl">Loading...</div>}>
         <Routes>
+          {/* Public auth routes */}
           <Route path="/" element={<AuthLayout><LoginPage /></AuthLayout>} />
           <Route path="/login" element={<AuthLayout><LoginPage activeForm="login" /></AuthLayout>} />
-          <Route path="/register" element={<AuthLayout><LoginPage activeForm="register" /></AuthLayout>} />
-          <Route path="/forget" element={<AuthLayout><LoginPage activeForm="forget" /></AuthLayout>} />
+          <Route path="/register" element={<AuthLayout><LoginPage activeForm="login" /></AuthLayout>} />
+          <Route path="/forget" element={<AuthLayout><LoginPage activeForm="login" /></AuthLayout>} />
           <Route path="/otp" element={<AuthLayout><LoginPage activeForm="otp" /></AuthLayout>} />
           <Route path="/subjects" element={<Navigate to="/creamy-range-popsicles" replace />} />
-          <Route element={<DashboardLayout />}>
+
+          {/* Protected dashboard routes */}
+          <Route element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
             <Route path="/creamy-range-popsicles" element={<CreamyRangePopsicles />} />
             <Route path="/icy-range-popsicles" element={<IcyRangePopsicles />} />
             <Route path="/cake-popsicles" element={<CakePopsicles />} />
@@ -145,8 +150,10 @@ function App() {
         }}
       />
       <Router>
-        <LoadingBar color="var(--primary)" ref={loadingBarRef} height={2} shadow={true} />
-        <AppRoutes loadingBarRef={loadingBarRef} />
+        <AuthProvider>
+          <LoadingBar color="var(--primary)" ref={loadingBarRef} height={2} shadow={true} />
+          <AppRoutes loadingBarRef={loadingBarRef} />
+        </AuthProvider>
       </Router>
     </Provider>
   );
