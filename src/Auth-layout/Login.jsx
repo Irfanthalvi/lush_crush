@@ -1,30 +1,64 @@
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema } from "../validation/auth/login-schema";
-import { Eye, EyeOff } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import toast from "react-hot-toast";
+import { loginUserWithEmailPassword } from "@/services/authService";
 
 const LoginForm = ({ setActive }) => {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    document.title = "Login";
+    document.title = "Sign In — POS System";
   }, []);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(loginSchema),
-  });
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    if (loading) return;
 
-  const onSubmit = (data) => {
-    console.log("Login Data:", data);
-    setActive("otp");
+    if (!email.trim() || !email.includes("@")) {
+      toast.error("Please enter a valid Email address.");
+      return;
+    }
+
+    if (!password) {
+      toast.error("Please enter your password.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await loginUserWithEmailPassword(email, password);
+      toast.success("Login credentials verified! Please enter OTP.");
+
+      // Redirect to OTP verification view or /verify-otp route
+      if (setActive) {
+        setActive("otp");
+      } else {
+        navigate("/verify-otp");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      const code = error?.code || "";
+
+      if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+        toast.error("Invalid email or password.");
+      } else if (code === "auth/too-many-requests") {
+        toast.error("Too many failed attempts. Try again later.");
+      } else if (code === "auth/network-request-failed") {
+        toast.error("Network error. Check your internet connection.");
+      } else {
+        toast.error(error.message || "Failed to sign in.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -32,70 +66,97 @@ const LoginForm = ({ setActive }) => {
       <img
         src="https://tailwindcss.com/plus-assets/img/logos/mark.svg"
         alt="Logo"
-        className="h-12 mb-8 invert"
+        className="h-12 mb-6 invert"
       />
-      <h2 className="text-4xl font-bold mb-10 text-center">Sign in to your account</h2>
+      <h2 className="text-3xl font-bold mb-2 text-center text-white">Sign in to your account</h2>
+      <p className="text-white/80 text-sm mb-8 text-center max-w-sm">
+        Enter your email and password to access the POS system
+      </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md space-y-6">
-        {/* Email */}
-        <div className="space-y-2">
-          <Label htmlFor="email">Email address</Label>
-          <Input
-            id="email"
-            type="email"
-            placeholder="you@example.com"
-            {...register("email")}
-          />
-          {errors.email && (
-            <p className="text-sm text-destructive">{errors.email.message}</p>
-          )}
+      <form onSubmit={handleLoginSubmit} className="w-full max-w-md space-y-4">
+        {/* Email Address */}
+        <div className="space-y-1.5">
+          <Label htmlFor="email" className="text-white text-sm font-medium">
+            Email Address
+          </Label>
+          <div className="relative">
+            <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <Input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-11"
+              disabled={loading}
+              required
+            />
+          </div>
         </div>
 
         {/* Password */}
-        <div className="space-y-2 relative">
+        <div className="space-y-1.5">
           <div className="flex justify-between items-center">
-            <Label htmlFor="password">Password</Label>
-            <Button
-              variant="link"
-              type="button"
-              onClick={() => setActive("forget")}
-              className="text-sm p-0 h-auto text-white"
-            >
-              Forgot password?
-            </Button>
+            <Label htmlFor="password" className="text-white text-sm font-medium">
+              Password
+            </Label>
+            {setActive && (
+              <Button
+                variant="link"
+                type="button"
+                onClick={() => setActive("forget")}
+                className="text-xs p-0 h-auto text-white/80 hover:text-white hover:underline"
+              >
+                Forgot password?
+              </Button>
+            )}
           </div>
-          <Input
-            id="password"
-            type={showPassword ? "text" : "password"}
-            placeholder="••••••••"
-            {...register("password")}
-            className="pr-10"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword((prev) => !prev)}
-            className="absolute right-3 top-[38px] text-muted-foreground"
-            tabIndex={-1}
-          >
-            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-          </button>
-          {errors.password && (
-            <p className="text-sm text-destructive">{errors.password.message}</p>
-          )}
+          <div className="relative">
+            <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="pl-10 pr-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-11"
+              disabled={loading}
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
+              tabIndex={-1}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
         </div>
 
-        <Button type="submit" className="w-full text-lg bg-black/40 text-white border border-white/30 hover:bg-black/60 hover:text-white">
-          Sign in
+        <Button
+          type="submit"
+          disabled={loading}
+          className="w-full text-base py-6 bg-black/40 text-white border border-white/30 hover:bg-black/60 hover:text-white font-semibold transition-colors disabled:opacity-50 mt-2 cursor-pointer"
+        >
+          {loading ? (
+            <>
+              <Loader2 size={18} className="mr-2 animate-spin text-white" />
+              Signing in...
+            </>
+          ) : (
+            "Sign In"
+          )}
         </Button>
       </form>
 
-      <p className="mt-8 text-base text-muted-foreground">
+      <p className="mt-8 text-sm text-white/70">
         Not a member?{" "}
         <Button
           variant="link"
           type="button"
-          onClick={() => setActive("register")}
-          className="text-base font-semibold p-0 h-auto text-white"
+          onClick={() => (setActive ? setActive("register") : navigate("/register"))}
+          className="text-sm font-semibold p-0 h-auto text-white hover:underline ml-1 cursor-pointer"
         >
           Register now
         </Button>

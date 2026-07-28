@@ -12,9 +12,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/lib/useTheme";
+import { useAuth } from "@/hooks/useAuth";
 
 const Topbar = ({ toggleSidebar, setIsModalOpen, profile }) => {
   const { theme, toggleTheme } = useTheme();
+  const { logout } = useAuth();
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between h-[75px] px-4 border-b border-border bg-background">
@@ -93,7 +95,7 @@ const Topbar = ({ toggleSidebar, setIsModalOpen, profile }) => {
             <DropdownMenuSeparator />
 
             <DropdownMenuItem
-              onClick={() => (window.location.href = "/login")}
+              onClick={logout}
               className="flex items-center gap-2 text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer"
             >
               <LogOut size={18} />
