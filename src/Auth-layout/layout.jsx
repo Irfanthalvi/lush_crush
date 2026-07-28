@@ -47,40 +47,49 @@ const LoginPage = ({ activeForm = "login" }) => {
 
       {/* Left Side: Visual Branding Overlay Column (Restored original visual card container) */}
       <div className="hidden md:block w-1/2 h-full relative border-white/20 overflow-hidden">
-        <img
-          src="/images/right-image.jpg"
-          alt="Visual"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-1">
-          <img
-            src="https://tailwindcss.com/plus-assets/img/logos/mark.svg"
-            alt="Logo"
-            className="h-12 mb-2 invert"
-          />
-          <p className="text-6xl font-bold text-white mb-4">Lush Crush</p>
-          <p className="text-4xl font-bold text-white">POS System</p>
-        </div>
-        <div className="absolute inset-0 bg-black/45 backdrop-blur-xs -z-25" />
-      </div>
-
-      {/* Right Side: Form Container Column (Restored original form card container) */}
-      <div className="w-full md:w-1/2 h-full overflow-hidden relative">
         {/* Real-time GSAP & Three.js 3D Earth Space Background */}
         <Suspense fallback={<div className="absolute inset-0 bg-[#020617] -z-25" />}>
           <EarthScene />
         </Suspense>
-        {/* <img
-          src="/images/right-image.jpg"
-          alt="Right Background"
-          className="absolute inset-0 w-full h-full object-cover opacity-20 -z-10 mix-blend-lighten"
-        /> */}
         <div className="absolute inset-0 bg-black/45 backdrop-blur-xs -z-25" />
-        <div className="w-full h-full relative z-10 overflow-y-auto">
-          {active === "login" && <LoginForm setActive={handleSetActive} />}
-          {active === "register" && <Register setActive={handleSetActive} />}
-          {active === "otp" && <Otp setActive={handleSetActive} />}
+      </div>
+
+      <div className="w-full md:w-1/2 min-h-screen relative overflow-y-auto bg-[#050816]">
+
+        <div className="absolute inset-0 bg-gradient-to-l from-[#020617] via-[#0B1220] to-[#111827]" />
+
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_40%,rgba(34,211,238,0.12),transparent_35%)]" />
+
+        <div className="relative z-10 min-h-screen flex items-center justify-center px-6 py-10">
+
+          <div className="w-full max-w-sm">
+
+            <div className="mb-8">
+              <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
+                Lush Crush
+              </h1>
+
+              <p className="mt-3 text-lg text-slate-400">
+                POS System
+              </p>
+
+              <div className="h-[1px] w-20 bg-cyan-400" />
+            </div>
+
+            <div className="text-white">
+              {active === "login" && <LoginForm setActive={handleSetActive} />}
+              {active === "register" && <Register setActive={handleSetActive} />}
+              {active === "otp" && <Otp setActive={handleSetActive} />}
+            </div>
+
+            <p className="mt-8 text-xs text-slate-500">
+              Secure access • Lush Crush POS
+            </p>
+
+          </div>
+
         </div>
+
       </div>
     </div>
   );
