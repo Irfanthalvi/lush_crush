@@ -47,34 +47,20 @@ const LoginPage = ({ activeForm = "login" }) => {
 
       {/* Left Side: Visual Branding Overlay Column (Restored original visual card container) */}
       <div className="hidden md:block w-1/2 h-full relative border-white/20 overflow-hidden">
-        <img
-          src="/images/right-image.jpg"
-          alt="Visual"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-1">
-          <img
-            src="https://tailwindcss.com/plus-assets/img/logos/mark.svg"
-            alt="Logo"
-            className="h-12 mb-2 invert"
-          />
-          <p className="text-6xl font-bold text-white mb-4">Lush Crush</p>
-          <p className="text-4xl font-bold text-white">POS System</p>
-        </div>
+        {/* Real-time GSAP & Three.js 3D Earth Space Background */}
+        <Suspense fallback={<div className="absolute inset-0 bg-[#020617] -z-25" />}>
+          <EarthScene />
+        </Suspense>
         <div className="absolute inset-0 bg-black/45 backdrop-blur-xs -z-25" />
       </div>
 
       {/* Right Side: Form Container Column (Restored original form card container) */}
       <div className="w-full md:w-1/2 h-full overflow-hidden relative">
-        {/* Real-time GSAP & Three.js 3D Earth Space Background */}
-        <Suspense fallback={<div className="absolute inset-0 bg-[#020617] -z-25" />}>
-          <EarthScene />
-        </Suspense>
-        {/* <img
+        <img
           src="/images/right-image.jpg"
           alt="Right Background"
-          className="absolute inset-0 w-full h-full object-cover opacity-20 -z-10 mix-blend-lighten"
-        /> */}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-black/45 backdrop-blur-xs -z-25" />
         <div className="w-full h-full relative z-10 overflow-y-auto">
           {active === "login" && <LoginForm setActive={handleSetActive} />}
