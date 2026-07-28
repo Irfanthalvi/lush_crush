@@ -1,20 +1,20 @@
 import { useEffect, useState } from "react";
-import { User, Mail, Phone, Loader2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { User, Mail, Lock, Phone, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import toast from "react-hot-toast";
-import {
-  setupRecaptcha,
-  sendOtp,
-  formatPhoneNumber,
-} from "@/services/authService";
+import { registerUserWithEmailPassword } from "@/services/authService";
 
-const Register = ({ setActive, setConfirmationResult, setAuthData }) => {
+const Register = ({ setActive }) => {
+  const navigate = useNavigate();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
-  const [sending, setSending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     document.title = "Register — POS System";
@@ -22,55 +22,56 @@ const Register = ({ setActive, setConfirmationResult, setAuthData }) => {
 
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
-    if (sending) return;
+    if (loading) return;
 
     if (!fullName.trim()) {
       toast.error("Please enter your Full Name.");
       return;
     }
 
-    const formattedPhone = formatPhoneNumber(phone);
-    if (!formattedPhone || formattedPhone.length < 10) {
-      toast.error("Please enter a valid phone number (e.g. 03XX-XXXXXXX)");
+    if (!email.trim() || !email.includes("@")) {
+      toast.error("Please enter a valid Email address.");
       return;
     }
 
-    setSending(true);
+    if (!password || password.length < 6) {
+      toast.error("Password must be at least 6 characters.");
+      return;
+    }
+
+    setLoading(true);
     try {
-      if (setAuthData) {
-        setAuthData({
-          fullName: fullName.trim(),
-          email: email.trim(),
-          phone: formattedPhone,
-        });
+      await registerUserWithEmailPassword({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        password,
+        phone: phone.trim(),
+      });
+
+      toast.success("Account registered successfully! Please enter Admin OTP.");
+
+      if (setActive) {
+        setActive("otp");
+      } else {
+        navigate("/verify-otp");
       }
-
-      const recaptchaVerifier = setupRecaptcha("register-otp-btn");
-      const result = await sendOtp(formattedPhone, recaptchaVerifier);
-      setConfirmationResult(result);
-
-      toast.success("OTP sent to your phone! ✉️");
-      setActive("otp");
     } catch (error) {
-      console.error("Register send OTP error:", error);
-
+      console.error("Register error:", error);
       const code = error?.code || "";
-      if (code === "auth/invalid-phone-number") {
-        toast.error("Invalid phone number format.");
-      } else if (code === "auth/too-many-requests") {
-        toast.error("Too many requests. Try again later.");
+
+      if (code === "auth/email-already-in-use") {
+        toast.error("This email is already registered. Please sign in.");
+      } else if (code === "auth/invalid-email") {
+        toast.error("Invalid email address format.");
+      } else if (code === "auth/weak-password") {
+        toast.error("Password should be at least 6 characters.");
       } else if (code === "auth/network-request-failed") {
         toast.error("Network error. Check internet connection.");
       } else {
-        toast.error(error.message || "Failed to send OTP.");
-      }
-
-      if (window.recaptchaVerifier) {
-        try { window.recaptchaVerifier.clear(); } catch(e){}
-        window.recaptchaVerifier = null;
+        toast.error(error.message || "Failed to register account.");
       }
     } finally {
-      setSending(false);
+      setLoading(false);
     }
   };
 
@@ -83,12 +84,12 @@ const Register = ({ setActive, setConfirmationResult, setAuthData }) => {
       />
       <h2 className="text-3xl font-bold mb-2 text-center text-white">Create Account</h2>
       <p className="text-white/80 text-sm mb-6 text-center max-w-sm">
-        Register your details and receive a verification code
+        Register your account to access the POS system
       </p>
 
-      <form onSubmit={handleRegisterSubmit} className="w-full max-w-md space-y-4">
+      <form onSubmit={handleRegisterSubmit} className="w-full max-w-md space-y-3.5">
         {/* Full Name */}
-        <div className="space-y-1.5">
+        <div className="space-y-1">
           <Label htmlFor="reg-name" className="text-white text-sm font-medium">
             Full Name <span className="text-red-400">*</span>
           </Label>
@@ -101,15 +102,16 @@ const Register = ({ setActive, setConfirmationResult, setAuthData }) => {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
-              disabled={sending}
+              disabled={loading}
+              required
             />
           </div>
         </div>
 
-        {/* Email Address (Optional) */}
-        <div className="space-y-1.5">
+        {/* Email Address */}
+        <div className="space-y-1">
           <Label htmlFor="reg-email" className="text-white text-sm font-medium">
-            Email Address <span className="text-white/50 text-xs">(Optional)</span>
+            Email Address <span className="text-red-400">*</span>
           </Label>
           <div className="relative">
             <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
@@ -120,15 +122,44 @@ const Register = ({ setActive, setConfirmationResult, setAuthData }) => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
-              disabled={sending}
+              disabled={loading}
+              required
             />
           </div>
         </div>
 
-        {/* Phone Number (Required) */}
-        <div className="space-y-1.5">
+        {/* Password */}
+        <div className="space-y-1">
+          <Label htmlFor="reg-password" className="text-white text-sm font-medium">
+            Password <span className="text-red-400">*</span>
+          </Label>
+          <div className="relative">
+            <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <Input
+              id="reg-password"
+              type={showPassword ? "text" : "password"}
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="pl-10 pr-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
+              disabled={loading}
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
+              tabIndex={-1}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Phone Number (Optional info) */}
+        <div className="space-y-1">
           <Label htmlFor="reg-phone" className="text-white text-sm font-medium">
-            Phone Number <span className="text-red-400">*</span>
+            Phone Number <span className="text-white/50 text-xs">(Optional)</span>
           </Label>
           <div className="relative">
             <Phone size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
@@ -139,34 +170,33 @@ const Register = ({ setActive, setConfirmationResult, setAuthData }) => {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
-              disabled={sending}
+              disabled={loading}
             />
           </div>
         </div>
 
         <Button
-          id="register-otp-btn"
           type="submit"
-          disabled={sending}
+          disabled={loading}
           className="w-full text-base py-5 bg-black/40 text-white border border-white/30 hover:bg-black/60 hover:text-white font-semibold transition-colors disabled:opacity-50 mt-2 cursor-pointer"
         >
-          {sending ? (
+          {loading ? (
             <>
               <Loader2 size={18} className="mr-2 animate-spin text-white" />
-              Sending OTP...
+              Creating Account...
             </>
           ) : (
-            "Register & Send Verification Code"
+            "Register Account"
           )}
         </Button>
       </form>
 
-      <p className="mt-6 text-sm text-white/70">
+      <p className="mt-5 text-sm text-white/70">
         Already have an account?{" "}
         <Button
           type="button"
           variant="link"
-          onClick={() => setActive("login")}
+          onClick={() => (setActive ? setActive("login") : navigate("/login"))}
           className="p-0 h-auto text-sm font-semibold text-white hover:underline ml-1 cursor-pointer"
         >
           Sign in

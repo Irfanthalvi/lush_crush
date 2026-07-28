@@ -1,66 +1,63 @@
 import { useEffect, useState } from "react";
-import { Mail, Phone, Loader2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import toast from "react-hot-toast";
-import {
-  setupRecaptcha,
-  sendOtp,
-  formatPhoneNumber,
-} from "@/services/authService";
+import { loginUserWithEmailPassword } from "@/services/authService";
 
-const LoginForm = ({ setActive, setConfirmationResult, setAuthData }) => {
+const LoginForm = ({ setActive }) => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [sending, setSending] = useState(false);
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    document.title = "Login — POS System";
+    document.title = "Sign In — POS System";
   }, []);
 
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
-    if (sending) return;
+    if (loading) return;
 
-    const formattedPhone = formatPhoneNumber(phone);
-    if (!formattedPhone || formattedPhone.length < 10) {
-      toast.error("Please enter a valid phone number (e.g. 03XX-XXXXXXX)");
+    if (!email.trim() || !email.includes("@")) {
+      toast.error("Please enter a valid Email address.");
       return;
     }
 
-    setSending(true);
+    if (!password) {
+      toast.error("Please enter your password.");
+      return;
+    }
+
+    setLoading(true);
     try {
-      if (setAuthData) {
-        setAuthData({ email: email.trim(), phone: formattedPhone });
-      }
+      await loginUserWithEmailPassword(email, password);
+      toast.success("Login credentials verified! Please enter OTP.");
 
-      const recaptchaVerifier = setupRecaptcha("login-otp-btn");
-      const result = await sendOtp(formattedPhone, recaptchaVerifier);
-      setConfirmationResult(result);
-
-      toast.success("OTP sent successfully! ✉️");
-      setActive("otp");
-    } catch (error) {
-      console.error("Login send OTP error:", error);
-
-      const code = error?.code || "";
-      if (code === "auth/invalid-phone-number") {
-        toast.error("Invalid phone number format.");
-      } else if (code === "auth/too-many-requests") {
-        toast.error("Too many requests. Try again later.");
-      } else if (code === "auth/network-request-failed") {
-        toast.error("Network error. Check internet connection.");
+      // Redirect to OTP verification view or /verify-otp route
+      if (setActive) {
+        setActive("otp");
       } else {
-        toast.error(error.message || "Failed to send OTP.");
+        navigate("/verify-otp");
       }
+    } catch (error) {
+      console.error("Login error:", error);
+      const code = error?.code || "";
 
-      if (window.recaptchaVerifier) {
-        try { window.recaptchaVerifier.clear(); } catch(e){}
-        window.recaptchaVerifier = null;
+      if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+        toast.error("Invalid email or password.");
+      } else if (code === "auth/too-many-requests") {
+        toast.error("Too many failed attempts. Try again later.");
+      } else if (code === "auth/network-request-failed") {
+        toast.error("Network error. Check your internet connection.");
+      } else {
+        toast.error(error.message || "Failed to sign in.");
       }
     } finally {
-      setSending(false);
+      setLoading(false);
     }
   };
 
@@ -71,63 +68,84 @@ const LoginForm = ({ setActive, setConfirmationResult, setAuthData }) => {
         alt="Logo"
         className="h-12 mb-6 invert"
       />
-      <h2 className="text-3xl font-bold mb-2 text-center text-white">POS Sign In</h2>
+      <h2 className="text-3xl font-bold mb-2 text-center text-white">Sign in to your account</h2>
       <p className="text-white/80 text-sm mb-8 text-center max-w-sm">
-        Enter your phone number to receive a verification code
+        Enter your email and password to access the POS system
       </p>
 
       <form onSubmit={handleLoginSubmit} className="w-full max-w-md space-y-4">
-        {/* Email Address (Optional) */}
+        {/* Email Address */}
         <div className="space-y-1.5">
           <Label htmlFor="email" className="text-white text-sm font-medium">
-            Email Address <span className="text-white/50 text-xs">(Optional)</span>
+            Email Address
           </Label>
           <div className="relative">
             <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
             <Input
               id="email"
               type="email"
-              placeholder="user@example.com"
+              placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-11"
-              disabled={sending}
+              disabled={loading}
+              required
             />
           </div>
         </div>
 
-        {/* Phone Number (Required for OTP) */}
+        {/* Password */}
         <div className="space-y-1.5">
-          <Label htmlFor="phone" className="text-white text-sm font-medium">
-            Phone Number <span className="text-red-400">*</span>
-          </Label>
+          <div className="flex justify-between items-center">
+            <Label htmlFor="password" className="text-white text-sm font-medium">
+              Password
+            </Label>
+            {setActive && (
+              <Button
+                variant="link"
+                type="button"
+                onClick={() => setActive("forget")}
+                className="text-xs p-0 h-auto text-white/80 hover:text-white hover:underline"
+              >
+                Forgot password?
+              </Button>
+            )}
+          </div>
           <div className="relative">
-            <Phone size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
             <Input
-              id="phone"
-              type="tel"
-              placeholder="03XX-XXXXXXX"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-11"
-              disabled={sending}
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="pl-10 pr-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-11"
+              disabled={loading}
+              required
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
+              tabIndex={-1}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
           </div>
         </div>
 
         <Button
-          id="login-otp-btn"
           type="submit"
-          disabled={sending}
+          disabled={loading}
           className="w-full text-base py-6 bg-black/40 text-white border border-white/30 hover:bg-black/60 hover:text-white font-semibold transition-colors disabled:opacity-50 mt-2 cursor-pointer"
         >
-          {sending ? (
+          {loading ? (
             <>
               <Loader2 size={18} className="mr-2 animate-spin text-white" />
-              Sending OTP...
+              Signing in...
             </>
           ) : (
-            "Send Verification Code"
+            "Sign In"
           )}
         </Button>
       </form>
@@ -137,7 +155,7 @@ const LoginForm = ({ setActive, setConfirmationResult, setAuthData }) => {
         <Button
           variant="link"
           type="button"
-          onClick={() => setActive("register")}
+          onClick={() => (setActive ? setActive("register") : navigate("/register"))}
           className="text-sm font-semibold p-0 h-auto text-white hover:underline ml-1 cursor-pointer"
         >
           Register now

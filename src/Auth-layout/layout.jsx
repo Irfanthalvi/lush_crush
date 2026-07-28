@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { isOtpVerified } from "@/services/authService";
 import { Loader } from "lucide-react";
 import LoginForm from "./Login";
 import Register from "./Register";
@@ -8,16 +9,20 @@ import Otp from "./Otp";
 
 const LoginPage = ({ activeForm = "login" }) => {
   const [active, setActive] = useState(activeForm);
-  const [confirmationResult, setConfirmationResult] = useState(null);
-  const [authData, setAuthData] = useState(null);
-
   const { user, loading } = useAuth();
+
+  // If user is already authenticated but needs OTP verification
+  useEffect(() => {
+    if (user && !isOtpVerified()) {
+      setActive("otp");
+    }
+  }, [user]);
 
   const handleSetActive = (form) => {
     setActive(form);
   };
 
-  // While Firebase is checking auth state, show full-screen loader
+  // While Firebase is resolving auth state, show full-screen loader
   if (loading) {
     return (
       <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background text-foreground gap-4">
@@ -29,8 +34,8 @@ const LoginPage = ({ activeForm = "login" }) => {
     );
   }
 
-  // Already logged in → redirect to POS dashboard
-  if (user) {
+  // If both user authenticated AND Admin OTP verified → redirect to dashboard
+  if (user && isOtpVerified()) {
     return <Navigate to="/creamy-range-popsicles" replace />;
   }
 
@@ -65,29 +70,9 @@ const LoginPage = ({ activeForm = "login" }) => {
         />
         <div className="absolute inset-0 bg-black/30" />
         <div className="w-full h-full relative z-10">
-          {active === "login" && (
-            <LoginForm
-              setActive={handleSetActive}
-              setConfirmationResult={setConfirmationResult}
-              setAuthData={setAuthData}
-            />
-          )}
-
-          {active === "register" && (
-            <Register
-              setActive={handleSetActive}
-              setConfirmationResult={setConfirmationResult}
-              setAuthData={setAuthData}
-            />
-          )}
-
-          {active === "otp" && (
-            <Otp
-              confirmationResult={confirmationResult}
-              setActive={handleSetActive}
-              authData={authData}
-            />
-          )}
+          {active === "login" && <LoginForm setActive={handleSetActive} />}
+          {active === "register" && <Register setActive={handleSetActive} />}
+          {active === "otp" && <Otp setActive={handleSetActive} />}
         </div>
       </div>
     </div>

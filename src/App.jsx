@@ -100,9 +100,10 @@ function AppRoutes({ loadingBarRef }) {
           {/* Public auth routes */}
           <Route path="/" element={<AuthLayout><LoginPage /></AuthLayout>} />
           <Route path="/login" element={<AuthLayout><LoginPage activeForm="login" /></AuthLayout>} />
-          <Route path="/register" element={<AuthLayout><LoginPage activeForm="login" /></AuthLayout>} />
-          <Route path="/forget" element={<AuthLayout><LoginPage activeForm="login" /></AuthLayout>} />
+          <Route path="/register" element={<AuthLayout><LoginPage activeForm="register" /></AuthLayout>} />
+          <Route path="/forget" element={<AuthLayout><LoginPage activeForm="forget" /></AuthLayout>} />
           <Route path="/otp" element={<AuthLayout><LoginPage activeForm="otp" /></AuthLayout>} />
+          <Route path="/verify-otp" element={<AuthLayout><LoginPage activeForm="otp" /></AuthLayout>} />
           <Route path="/subjects" element={<Navigate to="/creamy-range-popsicles" replace />} />
 
           {/* Protected dashboard routes */}

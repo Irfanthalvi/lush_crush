@@ -1,11 +1,12 @@
 /**
- * ProtectedRoute — Guards dashboard routes
- * - loading → full-screen spinner (no flash)
- * - !user → redirect to /login
- * - user → render children/outlet
+ * ProtectedRoute — Guards private dashboard routes
+ * Requirements:
+ * 1. User must be authenticated with Firebase Auth
+ * 2. User must have verified Admin OTP (sessionStorage.getItem("otpVerified") === "true")
  */
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { isOtpVerified } from "@/services/authService";
 import { Loader } from "lucide-react";
 
 const ProtectedRoute = ({ children }) => {
@@ -23,12 +24,17 @@ const ProtectedRoute = ({ children }) => {
     );
   }
 
-  // Not authenticated → redirect to login
+  // Not authenticated with Firebase → redirect to /login
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
-  // Authenticated → render content
+  // Authenticated but Admin OTP not verified → redirect to /verify-otp
+  if (!isOtpVerified()) {
+    return <Navigate to="/verify-otp" replace />;
+  }
+
+  // Both authenticated AND Admin OTP verified → allow access
   return children || <Outlet />;
 };
 
