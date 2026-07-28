@@ -129,8 +129,9 @@ const DashboardLayout = ({ children }) => {
     toast.success("Order completed successfully.");
   };
 
-  // Auto-open drawer on mobile when first item is added to cart
+  // Auto-open drawer on mobile when first item is added to cart (Disabled as per user request)
   const prevCartCountRef = React.useRef(0);
+  /*
   useEffect(() => {
     const prev = prevCartCountRef.current;
     prevCartCountRef.current = totalCartCount;
@@ -139,6 +140,8 @@ const DashboardLayout = ({ children }) => {
       dispatch(openDrawer(firstItem));
     }
   }, [totalCartCount, isMobile, drawerOpen]);
+  */
+
 
   // Mobile FAB click: open drawer with currently selected item (or first cart item)
   const handleFabClick = () => {
