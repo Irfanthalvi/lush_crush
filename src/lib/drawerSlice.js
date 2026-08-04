@@ -3,7 +3,9 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   open: false,
-  selectedItem: null
+  selectedItem: null,
+  dealModalOpen: false,
+  activeDeal: null,
 };
 
 export const drawerSlice = createSlice({
@@ -20,9 +22,23 @@ export const drawerSlice = createSlice({
     },
     setSelectedItem: (state, action) => {
       state.selectedItem = action.payload;
-    }
-  }
+    },
+    openDealModal: (state, action) => {
+      state.dealModalOpen = true;
+      state.activeDeal = action.payload;
+    },
+    closeDealModal: (state) => {
+      state.dealModalOpen = false;
+      state.activeDeal = null;
+    },
+  },
 });
 
-export const { openDrawer, closeDrawer, setSelectedItem } = drawerSlice.actions;
+export const {
+  openDrawer,
+  closeDrawer,
+  setSelectedItem,
+  openDealModal,
+  closeDealModal,
+} = drawerSlice.actions;
 export default drawerSlice.reducer;

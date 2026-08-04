@@ -1,14 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { dealsForAllData } from "@/components/subject/deals-for-all-data";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import SearchFilterSubject from "@/components/subject/searchfilter-subject";
 import ProductCard from "@/components/subject/product-card";
-import { useDispatch, useSelector } from "react-redux";
-import { openDrawer, setSelectedItem } from "@/lib/drawerSlice";
-import { addItem } from "@/lib/cartSlice";
-import { useIsMobile } from "@/lib/useIsMobile";
 
 const DealsForAll = () => {
   const [loading, setLoading] = useState(true);
@@ -16,27 +11,12 @@ const DealsForAll = () => {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
 
-  const dispatch = useDispatch();
-  const cartItems = useSelector((state) => state.cart.items);
-  const isMobile = useIsMobile();
-
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 800);
     return () => clearTimeout(timer);
   }, []);
 
   const handleLoadMore = () => setVisibleCount((prev) => prev + 8);
-
-  const handleCardClick = (item) => {
-    if (!cartItems[item.id]) {
-      dispatch(addItem({ item }));
-    }
-    if (isMobile) {
-      dispatch(setSelectedItem(item));
-    } else {
-      dispatch(openDrawer(item));
-    }
-  };
 
   const filteredSubjects = dealsForAllData.filter((subject) => {
     const matchesSearch = subject.title.toLowerCase().includes(search.toLowerCase());

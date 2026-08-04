@@ -48,7 +48,7 @@ const Topbar = ({ toggleSidebar, setIsModalOpen, profile }) => {
           title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >
           {theme === "dark" ? (
-            <Sun size={18} className="text-amber-400 fill-amber-400/20" />
+            <Sun size={18} className="text-foreground" />
           ) : (
             <Moon size={18} className="text-foreground" />
           )}

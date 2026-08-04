@@ -26,18 +26,18 @@ const Forget = ({ setActive }) => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center bg-transparent text-white px-4 py-10">
+    <div className="w-full h-full flex flex-col justify-center items-center bg-transparent text-foreground px-4 py-10">
       <img
         src="https://tailwindcss.com/plus-assets/img/logos/mark.svg"
         alt="Logo"
-        className="h-12 mb-8 invert"
+        className="h-12 mb-8 dark:invert"
       />
-      <h2 className="text-4xl font-bold mb-10 text-center">Forgot Password</h2>
+      <h2 className="text-4xl font-bold mb-10 text-center text-foreground">Forgot Password</h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md space-y-6">
         {/* Email */}
         <div className="space-y-2">
-          <Label htmlFor="email" className="text-lg">
+          <Label htmlFor="email" className="text-lg text-foreground">
             Email address
           </Label>
           <Input
@@ -45,6 +45,7 @@ const Forget = ({ setActive }) => {
             type="email"
             {...register("email")}
             placeholder="you@example.com"
+            className="bg-card text-card-foreground border-border"
           />
           {errors.email && (
             <p className="text-sm text-destructive mt-1">{errors.email.message}</p>
@@ -52,7 +53,7 @@ const Forget = ({ setActive }) => {
         </div>
 
         {/* Submit Button */}
-        <Button type="submit" className="w-full text-lg py-6 bg-black/40 text-white border border-white/30 hover:bg-black/60">
+        <Button type="submit" className="w-full text-lg py-6 bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm">
           Send Reset Link
         </Button>
       </form>
@@ -63,7 +64,7 @@ const Forget = ({ setActive }) => {
         <button
           type="button"
           onClick={() => setActive("login")}
-          className="text-white font-semibold hover:underline"
+          className="text-primary font-semibold hover:underline"
         >
           Back to Login
         </button>

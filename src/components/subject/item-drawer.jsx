@@ -160,6 +160,11 @@ const ItemDrawer = ({
                           </div>
                           <div className="min-w-0">
                             <p className="text-xs font-semibold font-monstrat-hadding truncate leading-tight">{cartItem.title}</p>
+                            {cartItem.description && (
+                              <p className="text-[10px] text-muted-foreground truncate leading-tight" title={cartItem.description}>
+                                {cartItem.description}
+                              </p>
+                            )}
                             <p className="text-[10px] text-muted-foreground">Rs. {itemPrice} ea</p>
                           </div>
                         </div>
@@ -356,6 +361,11 @@ const ItemDrawer = ({
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs font-semibold font-monstrat-hadding truncate leading-tight">{cartItem.title}</p>
+                          {cartItem.description && (
+                            <p className="text-[10px] text-muted-foreground truncate leading-tight" title={cartItem.description}>
+                              {cartItem.description}
+                            </p>
+                          )}
                           <p className="text-[11px] text-muted-foreground font-mono">Rs. {itemPrice}</p>
                         </div>
                       </div>

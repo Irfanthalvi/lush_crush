@@ -3,11 +3,12 @@ import { Outlet } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { Loader, ShoppingCart } from "lucide-react";
 import toast from "react-hot-toast";
-import { closeDrawer, openDrawer } from "@/lib/drawerSlice";
+import { closeDrawer, openDrawer, closeDealModal } from "@/lib/drawerSlice";
 import { increment, decrement, removeItem, clearCart } from "@/lib/cartSlice";
 import ItemDrawer from "@/components/subject/item-drawer";
 import BillModal from "@/components/subject/bill-modal";
 import ProfileModal from "@/components/subject/profile-model";
+import DealModal from "@/components/subject/deal-modal";
 import Topbar from "@/components/topbar";
 import Sidebar from "@/components/sidebar";
 
@@ -68,6 +69,8 @@ const DashboardLayout = ({ children }) => {
   // ----- Redux state -----
   const drawerOpen = useSelector((state) => state.drawer.open);
   const selectedItem = useSelector((state) => state.drawer.selectedItem);
+  const dealModalOpen = useSelector((state) => state.drawer.dealModalOpen);
+  const activeDeal = useSelector((state) => state.drawer.activeDeal);
   const cartItems = useSelector((state) => state.cart.items);
 
   // Total cart count for FAB badge
@@ -250,6 +253,13 @@ const DashboardLayout = ({ children }) => {
         onCancel={handleDrawerCancel}
         isMobile={isMobile}
         isTablet={isTablet}
+      />
+
+      {/* Global Deal Selection Modal */}
+      <DealModal
+        open={dealModalOpen}
+        deal={activeDeal}
+        onClose={() => dispatch(closeDealModal())}
       />
 
       {/* Official Printable Bill Modal */}

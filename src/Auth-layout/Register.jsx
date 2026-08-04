@@ -76,32 +76,32 @@ const Register = ({ setActive }) => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center px-4 py-10 bg-transparent text-white">
+    <div className="w-full h-full flex flex-col justify-center items-center px-4 py-10 bg-transparent text-foreground">
       <img
         src="https://tailwindcss.com/plus-assets/img/logos/mark.svg"
         alt="Logo"
-        className="h-12 mb-4 invert"
+        className="h-12 mb-4 dark:invert"
       />
-      <h2 className="text-3xl font-bold mb-2 text-center text-white">Create Account</h2>
-      <p className="text-white/80 text-sm mb-6 text-center max-w-sm">
+      <h2 className="text-3xl font-bold mb-2 text-center text-foreground">Create Account</h2>
+      <p className="text-muted-foreground text-sm mb-6 text-center max-w-sm">
         Register your account to access the POS system
       </p>
 
       <form onSubmit={handleRegisterSubmit} className="w-full max-w-md space-y-3.5">
         {/* Full Name */}
         <div className="space-y-1">
-          <Label htmlFor="reg-name" className="text-white text-sm font-medium">
-            Full Name <span className="text-red-400">*</span>
+          <Label htmlFor="reg-name" className="text-foreground text-sm font-medium">
+            Full Name <span className="text-destructive">*</span>
           </Label>
           <div className="relative">
-            <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="reg-name"
               type="text"
               placeholder="John Doe"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
+              className="pl-10 bg-card text-card-foreground border-border placeholder:text-muted-foreground focus:ring-ring h-10"
               disabled={loading}
               required
             />
@@ -110,18 +110,18 @@ const Register = ({ setActive }) => {
 
         {/* Email Address */}
         <div className="space-y-1">
-          <Label htmlFor="reg-email" className="text-white text-sm font-medium">
-            Email Address <span className="text-red-400">*</span>
+          <Label htmlFor="reg-email" className="text-foreground text-sm font-medium">
+            Email Address <span className="text-destructive">*</span>
           </Label>
           <div className="relative">
-            <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="reg-email"
               type="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
+              className="pl-10 bg-card text-card-foreground border-border placeholder:text-muted-foreground focus:ring-ring h-10"
               disabled={loading}
               required
             />
@@ -130,25 +130,25 @@ const Register = ({ setActive }) => {
 
         {/* Password */}
         <div className="space-y-1">
-          <Label htmlFor="reg-password" className="text-white text-sm font-medium">
-            Password <span className="text-red-400">*</span>
+          <Label htmlFor="reg-password" className="text-foreground text-sm font-medium">
+            Password <span className="text-destructive">*</span>
           </Label>
           <div className="relative">
-            <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="reg-password"
               type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 pr-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
+              className="pl-10 pr-10 bg-card text-card-foreground border-border placeholder:text-muted-foreground focus:ring-ring h-10"
               disabled={loading}
               required
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               tabIndex={-1}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -158,18 +158,18 @@ const Register = ({ setActive }) => {
 
         {/* Phone Number (Optional info) */}
         <div className="space-y-1">
-          <Label htmlFor="reg-phone" className="text-white text-sm font-medium">
-            Phone Number <span className="text-white/50 text-xs">(Optional)</span>
+          <Label htmlFor="reg-phone" className="text-foreground text-sm font-medium">
+            Phone Number <span className="text-muted-foreground text-xs">(Optional)</span>
           </Label>
           <div className="relative">
-            <Phone size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
+            <Phone size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="reg-phone"
               type="tel"
               placeholder="03XX-XXXXXXX"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-10"
+              className="pl-10 bg-card text-card-foreground border-border placeholder:text-muted-foreground focus:ring-ring h-10"
               disabled={loading}
             />
           </div>
@@ -178,11 +178,11 @@ const Register = ({ setActive }) => {
         <Button
           type="submit"
           disabled={loading}
-          className="w-full text-base py-5 bg-black/40 text-white border border-white/30 hover:bg-black/60 hover:text-white font-semibold transition-colors disabled:opacity-50 mt-2 cursor-pointer"
+          className="w-full text-base py-5 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold transition-colors disabled:opacity-50 mt-2 cursor-pointer shadow-sm"
         >
           {loading ? (
             <>
-              <Loader2 size={18} className="mr-2 animate-spin text-white" />
+              <Loader2 size={18} className="mr-2 animate-spin text-primary-foreground" />
               Creating Account...
             </>
           ) : (
@@ -191,13 +191,13 @@ const Register = ({ setActive }) => {
         </Button>
       </form>
 
-      <p className="mt-5 text-sm text-white/70">
+      <p className="mt-5 text-sm text-muted-foreground">
         Already have an account?{" "}
         <Button
           type="button"
           variant="link"
           onClick={() => (setActive ? setActive("login") : navigate("/login"))}
-          className="p-0 h-auto text-sm font-semibold text-white hover:underline ml-1 cursor-pointer"
+          className="p-0 h-auto text-sm font-semibold text-primary hover:underline ml-1 cursor-pointer"
         >
           Sign in
         </Button>

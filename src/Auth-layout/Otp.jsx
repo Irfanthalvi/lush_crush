@@ -82,20 +82,20 @@ const Otp = ({ setActive }) => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center bg-transparent text-white px-4 py-10">
-      <div className="p-3 rounded-full bg-black/40 border border-white/30 mb-5">
-        <KeyRound size={32} className="text-white" />
+    <div className="w-full h-full flex flex-col justify-center items-center bg-transparent text-foreground px-4 py-10">
+      <div className="p-3 rounded-full bg-card border border-border mb-5">
+        <KeyRound size={32} className="text-primary" />
       </div>
-      <h2 className="text-3xl font-bold mb-2 text-center text-white">
+      <h2 className="text-3xl font-bold mb-2 text-center text-foreground">
         Admin Security Verification
       </h2>
-      <p className="text-white/80 text-sm mb-8 text-center max-w-sm">
+      <p className="text-muted-foreground text-sm mb-8 text-center max-w-sm">
         Enter the system Admin OTP to access POS Dashboard
       </p>
 
       <form onSubmit={handleVerify} className="w-full max-w-md space-y-6">
         <div>
-          <Label className="text-sm text-center block mb-4 text-white font-medium">
+          <Label className="text-sm text-center block mb-4 text-foreground font-medium">
             Enter 6-Digit Admin OTP
           </Label>
 
@@ -112,7 +112,7 @@ const Otp = ({ setActive }) => {
                 onChange={(e) => handleChange(e, index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
                 disabled={verifying}
-                className="w-11 h-12 text-center text-lg font-bold rounded-md border bg-black/40 text-white border-white/30 placeholder:text-white/30 focus:outline-none focus:border-white/60 focus:bg-black/60 disabled:opacity-50 transition-colors"
+                className="w-11 h-12 text-center text-lg font-bold rounded-md border bg-card text-card-foreground border-border focus:ring-2 focus:ring-ring focus:outline-none disabled:opacity-50 transition-colors"
               />
             ))}
           </div>
@@ -121,11 +121,11 @@ const Otp = ({ setActive }) => {
         <Button
           type="submit"
           disabled={verifying}
-          className="w-full text-base py-6 bg-black/40 text-white border border-white/30 hover:bg-black/60 hover:text-white font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+          className="w-full text-base py-6 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
         >
           {verifying ? (
             <>
-              <Loader2 size={18} className="mr-2 animate-spin text-white" />
+              <Loader2 size={18} className="mr-2 animate-spin text-primary-foreground" />
               Verifying OTP...
             </>
           ) : (
@@ -135,14 +135,14 @@ const Otp = ({ setActive }) => {
       </form>
 
       {setActive && (
-        <p className="mt-8 text-sm text-white/70">
+        <p className="mt-8 text-sm text-muted-foreground">
           Want to change account?{" "}
           <Button
             type="button"
             variant="link"
             onClick={() => setActive("login")}
             disabled={verifying}
-            className="p-0 h-auto text-sm font-semibold text-white hover:underline ml-1 cursor-pointer"
+            className="p-0 h-auto text-sm font-semibold text-primary hover:underline ml-1 cursor-pointer"
           >
             Back to Sign In
           </Button>

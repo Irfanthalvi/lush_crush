@@ -1,50 +1,35 @@
-import React, { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { boxesData } from "@/components/subject/boxes-data";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import SearchFilterSubject from "@/components/subject/searchfilter-subject";
 import ProductCard from "@/components/subject/product-card";
-import { useDispatch, useSelector } from "react-redux";
-import { openDrawer, setSelectedItem } from "@/lib/drawerSlice";
-import { addItem } from "@/lib/cartSlice";
-import { useIsMobile } from "@/lib/useIsMobile";
 
-const Boxes = () => {
+const Boxes = React.memo(() => {
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(8);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
 
-  const dispatch = useDispatch();
-  const cartItems = useSelector((state) => state.cart.items);
-  const isMobile = useIsMobile();
-
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 800);
+    const timer = setTimeout(() => setLoading(false), 300);
     return () => clearTimeout(timer);
   }, []);
 
-  const handleLoadMore = () => setVisibleCount((prev) => prev + 8);
+  const handleLoadMore = useCallback(() => setVisibleCount((prev) => prev + 8), []);
 
-  const handleCardClick = (item) => {
-    if (!cartItems[item.id]) {
-      dispatch(addItem({ item }));
-    }
-    if (isMobile) {
-      dispatch(setSelectedItem(item));
-    } else {
-      dispatch(openDrawer(item));
-    }
-  };
+  const filteredSubjects = useMemo(() => {
+    return boxesData.filter((subject) => {
+      const matchesSearch = subject.title.toLowerCase().includes(search.toLowerCase());
+      const matchesFilter = filter === "all" || subject.title.toLowerCase() === filter.toLowerCase();
+      return matchesSearch && matchesFilter;
+    });
+  }, [search, filter]);
 
-  const filteredSubjects = boxesData.filter((subject) => {
-    const matchesSearch = subject.title.toLowerCase().includes(search.toLowerCase());
-    const matchesFilter = filter === "all" || subject.title.toLowerCase() === filter.toLowerCase();
-    return matchesSearch && matchesFilter;
-  });
+  const visibleSubjects = useMemo(() => {
+    return filteredSubjects.slice(0, visibleCount);
+  }, [filteredSubjects, visibleCount]);
 
-  const visibleSubjects = filteredSubjects.slice(0, visibleCount);
   const hasMore = visibleCount < filteredSubjects.length;
 
   return (
@@ -69,6 +54,8 @@ const Boxes = () => {
       )}
     </div>
   );
-};
+});
+
+Boxes.displayName = "Boxes";
 
 export default Boxes;

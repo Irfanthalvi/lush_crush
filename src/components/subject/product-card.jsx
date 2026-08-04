@@ -1,37 +1,58 @@
-import React from "react";
+import React, { useCallback } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { flyToCart } from "@/lib/flyToCart";
 import { useDispatch, useSelector } from "react-redux";
-import { openDrawer, setSelectedItem } from "@/lib/drawerSlice";
+import { openDrawer, setSelectedItem, openDealModal } from "@/lib/drawerSlice";
 import { addItem, increment } from "@/lib/cartSlice";
 import { useIsMobile } from "@/lib/useIsMobile";
 
-const ProductCard = ({ subject }) => {
+const ProductCard = React.memo(({ subject }) => {
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart.items);
   const isMobile = useIsMobile();
 
-  const count = cartItems[subject.id]?.count || 0;
+  const isDeal = Boolean(subject?.isDeal || subject?.id?.includes("deal"));
 
-  const handleClick = (e) => {
-    // Trigger flying card animation
-    flyToCart(e.currentTarget);
-
-    // Double-click / multi-click quantity logic:
-    // First click: add item (x1). Subsequent clicks: increment item count (x2, x3...)
-    if (cartItems[subject.id]) {
-      dispatch(increment({ id: subject.id }));
-    } else {
-      dispatch(addItem({ item: subject }));
+  // Calculate count for normal products vs deal instances
+  const count = useSelector((state) => {
+    const items = state.cart.items;
+    if (isDeal) {
+      return Object.values(items).reduce((sum, c) => {
+        if (c.item?.id === subject.id || c.item?.dealId === subject.id) {
+          return sum + c.count;
+        }
+        return sum;
+      }, 0);
     }
+    return items[subject.id]?.count || 0;
+  });
 
-    if (isMobile) {
-      dispatch(setSelectedItem(subject));
-    } else {
-      dispatch(openDrawer(subject));
-    }
-  };
+  const handleClick = useCallback(
+    (e) => {
+      if (isDeal) {
+        // Open Deal Selection Modal (DO NOT open right drawer)
+        dispatch(openDealModal(subject));
+        return;
+      }
+
+      // Normal product flow
+      flyToCart(e.currentTarget);
+
+      if (cartItems[subject.id]) {
+        dispatch(increment({ id: subject.id }));
+      } else {
+        dispatch(addItem({ item: subject }));
+      }
+
+      if (isMobile) {
+        dispatch(setSelectedItem(subject));
+      } else {
+        dispatch(openDrawer(subject));
+      }
+    },
+    [dispatch, cartItems, subject, isMobile, isDeal]
+  );
 
   return (
     <div
@@ -46,10 +67,11 @@ const ProductCard = ({ subject }) => {
       `}
     >
       {/* Aspect Ratio Container for proportional width & height scaling */}
-      <div className="aspect-[4/3] w-full overflow-hidden flex-shrink-0 relative">
+      <div className="aspect-[4/3] w-full overflow-hidden flex-shrink-0 relative bg-muted">
         <img
           src={subject.img}
           alt={subject.title}
+          loading="lazy"
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
           onError={(e) => {
             e.currentTarget.onerror = null;
@@ -63,13 +85,21 @@ const ProductCard = ({ subject }) => {
           </span>
         )}
       </div>
-      <div className="p-3 mt-auto">
-        <Button className="w-full inline-flex items-center justify-center gap-1 bg-primary text-primary-foreground text-sm font-medium px-4 py-2 rounded-md transition">
-          {subject.title} <ArrowRight size={16} />
+      <div className="p-3 mt-auto flex flex-col gap-1">
+        <Button className="w-full inline-flex items-center justify-center gap-1 bg-primary text-primary-foreground text-sm font-medium px-4 py-2 rounded-md transition hover:bg-primary/90">
+          <span className="truncate">{subject.title}</span>{" "}
+          <ArrowRight size={16} className="shrink-0" />
         </Button>
+        {isDeal && subject.price && (
+          <span className="text-center text-xs font-mono font-bold text-primary">
+            Rs. {subject.price}
+          </span>
+        )}
       </div>
     </div>
   );
-};
+});
+
+ProductCard.displayName = "ProductCard";
 
 export default ProductCard;
