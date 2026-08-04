@@ -2,57 +2,43 @@ export const cupForOneData = [
   {
     id: "/chapter/cup-strawberry",
     label: "Strawberry",
-    title: "Cup Strawberry Delight",
+    title: "Mintty (150 gms)",
     description: "Perfect single-serving cup of luscious strawberry gelato.",
     img: "/images/pop-1.jpg"
   },
   {
     id: "/chapter/cup-belgian",
     label: "Belgian Chocolate",
-    title: "Cup Belgian Chocolate",
+    title: "Dark Knight (150gms)",
     description: "Velvety Belgian chocolate mousse style cup.",
     img: "/images/pop-2.jpg"
   },
   {
     id: "/chapter/cup-vanilla",
     label: "Classic Vanilla",
-    title: "Cup Classic Vanilla",
+    title: "Swiss choc (150 gms)",
     description: "Premium Madagascar vanilla bean ice cream single cup.",
     img: "/images/pop-3.jpg"
   },
   {
     id: "/chapter/cup-caramel",
     label: "Caramel Swirl",
-    title: "Cup Caramel Swirl",
+    title: "Simply Vanilla (150 gms)",
     description: "Rich buttery caramel swirls in vanilla cream cup.",
     img: "/images/pop-4.jpg"
   },
   {
     id: "/chapter/cup-hazelnut",
     label: "Hazelnut Praline",
-    title: "Cup Hazelnut Praline",
+    title: "Strawberry Blush (150 gms)",
     description: "Toasted hazelnut chunks mixed in praline gelato.",
     img: "/images/pop-5.jpg"
   },
   {
     id: "/chapter/cup-mint",
     label: "Mint Choc Chip",
-    title: "Cup Mint Choc Chip",
+    title: "Cherry Berry Cheescake Swirl",
     description: "Cool double mint cup with bittersweet chocolate flakes.",
     img: "/images/pop-6.jpg"
-  },
-  {
-    id: "/chapter/cup-mango",
-    label: "Mango Sorbet",
-    title: "Cup Mango Sorbet",
-    description: "Dairy-free refreshing cup of Alphonso mango sorbet.",
-    img: "/images/pop-7.png"
-  },
-  {
-    id: "/chapter/cup-pistachio",
-    label: "Pistachio Dream",
-    title: "Cup Pistachio Dream",
-    description: "Smooth roasted Italian pistachio nut gelato cup.",
-    img: "/images/pop-8.jpg"
   }
 ];
