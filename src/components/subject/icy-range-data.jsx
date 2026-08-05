@@ -49,38 +49,38 @@ export const icyRangeData = [
     img: "/images/pop-7.png"
   },
   {
-    id: "/chapter/grape-slush",
+    id: "/chapter/pomegranita",
     label: "Grape Slush",
     title: "Pomegranita",
     description: "Rich grape slushy flavored popsicle.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/grape-slush",
-    label: "Grape Slush",
+    id: "/chapter/orangeeee",
+    label: "Orange Blast",
     title: "Orangeeee",
-    description: "Rich grape slushy flavored popsicle.",
+    description: "Rich citrus orange flavored popsicle.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/grape-slush",
-    label: "Grape Slush",
+    id: "/chapter/trio",
+    label: "Trio Mix",
     title: "Trio",
-    description: "Rich grape slushy flavored popsicle.",
+    description: "A trio blend of refreshing flavors.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/grape-slush",
-    label: "Grape Slush",
+    id: "/chapter/strawberry-kefir",
+    label: "Strawberry Kefir",
     title: "Strawberry Kefir",
-    description: "Rich grape slushy flavored popsicle.",
+    description: "Probiotic strawberry kefir popsicle.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/grape-slush",
-    label: "Grape Slush",
+    id: "/chapter/pineapple-ginger-kefir",
+    label: "Pineapple Ginger Kefir",
     title: "Pineapple & Ginger Kefir",
-    description: "Rich grape slushy flavored popsicle.",
+    description: "Tropical pineapple with warming ginger kefir.",
     img: "/images/pop-8.jpg"
   }
 ];

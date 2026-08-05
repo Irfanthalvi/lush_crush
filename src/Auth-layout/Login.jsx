@@ -62,32 +62,32 @@ const LoginForm = ({ setActive }) => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center px-4 py-10 bg-transparent text-foreground">
+    <div className="w-full h-full flex flex-col justify-center items-center px-4 py-10 bg-transparent text-white">
       <img
         src="https://tailwindcss.com/plus-assets/img/logos/mark.svg"
         alt="Logo"
-        className="h-12 mb-6 dark:invert"
+        className="h-12 mb-6 invert"
       />
-      <h2 className="text-3xl font-bold mb-2 text-center text-foreground">Sign in to your account</h2>
-      <p className="text-muted-foreground text-sm mb-8 text-center max-w-sm">
+      <h2 className="text-3xl font-bold mb-2 text-center text-white">Sign in to your account</h2>
+      <p className="text-white/80 text-sm mb-8 text-center max-w-sm">
         Enter your email and password to access the POS system
       </p>
 
       <form onSubmit={handleLoginSubmit} className="w-full max-w-md space-y-4">
         {/* Email Address */}
         <div className="space-y-1.5">
-          <Label htmlFor="email" className="text-foreground text-sm font-medium">
+          <Label htmlFor="email" className="text-white text-sm font-medium">
             Email Address
           </Label>
           <div className="relative">
-            <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
             <Input
               id="email"
               type="email"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="pl-10 bg-card text-card-foreground border-border placeholder:text-muted-foreground focus:ring-ring h-11"
+              className="pl-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-11"
               disabled={loading}
               required
             />
@@ -97,7 +97,7 @@ const LoginForm = ({ setActive }) => {
         {/* Password */}
         <div className="space-y-1.5">
           <div className="flex justify-between items-center">
-            <Label htmlFor="password" className="text-foreground text-sm font-medium">
+            <Label htmlFor="password" className="text-white text-sm font-medium">
               Password
             </Label>
             {setActive && (
@@ -105,28 +105,28 @@ const LoginForm = ({ setActive }) => {
                 variant="link"
                 type="button"
                 onClick={() => setActive("forget")}
-                className="text-xs p-0 h-auto text-muted-foreground hover:text-foreground hover:underline"
+                className="text-xs p-0 h-auto text-white/80 hover:text-white hover:underline"
               >
                 Forgot password?
               </Button>
             )}
           </div>
           <div className="relative">
-            <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/60" />
             <Input
               id="password"
               type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="pl-10 pr-10 bg-card text-card-foreground border-border placeholder:text-muted-foreground focus:ring-ring h-11"
+              className="pl-10 pr-10 bg-black/40 text-white border-white/30 placeholder:text-white/50 focus:bg-black/60 focus:border-white/60 focus:ring-white/20 h-11"
               disabled={loading}
               required
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white"
               tabIndex={-1}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -137,7 +137,7 @@ const LoginForm = ({ setActive }) => {
         <Button
           type="submit"
           disabled={loading}
-          className="w-full text-base py-6 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold transition-colors disabled:opacity-50 mt-2 cursor-pointer shadow-sm"
+          className="w-full text-base py-6 bg-black/40 text-white border border-white/30 hover:bg-black/60 hover:text-white font-semibold transition-colors disabled:opacity-50 mt-2 cursor-pointer"
         >
           {loading ? (
             <>
@@ -150,13 +150,13 @@ const LoginForm = ({ setActive }) => {
         </Button>
       </form>
 
-      <p className="mt-8 text-sm text-muted-foreground">
+      <p className="mt-8 text-sm text-white/70">
         Not a member?{" "}
         <Button
           variant="link"
           type="button"
           onClick={() => (setActive ? setActive("register") : navigate("/register"))}
-          className="text-sm font-semibold p-0 h-auto text-primary hover:underline ml-1 cursor-pointer"
+          className="text-sm font-semibold p-0 h-auto text-white hover:underline ml-1 cursor-pointer"
         >
           Register now
         </Button>

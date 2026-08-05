@@ -127,3 +127,10 @@ export async function logoutUser() {
   sessionStorage.removeItem("otpVerified");
   await signOut(auth);
 }
+
+// Aliases for compatibility
+export {
+  loginUserWithEmailPassword as loginUser,
+  registerUserWithEmailPassword as registerUser,
+  verifyAdminOtp as verifyOtpCode,
+};

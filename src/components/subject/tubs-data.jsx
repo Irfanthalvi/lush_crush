@@ -56,78 +56,78 @@ export const tubsData = [
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-isfahani-zaferani",
+    label: "Isfahani Zaferani",
     title: "Isfahani Zaferani",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-let-that-mango",
+    label: "Let That Mango",
     title: "Let That Mango",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-darker-dreamer",
+    label: "Darker and Dreamer",
     title: "Darker and Dreamer",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-bulk-chocolate",
+    label: "Bulk Chocolate",
     title: "Bulk Choclate",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-bulk-vanilla",
+    label: "Bulk Vanilla",
     title: "Bulk Vanilla",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-bulk-mango",
+    label: "Bulk Mango",
     title: "Bulk Mango",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-bulk-strawberry",
+    label: "Bulk Strawberry",
     title: "Bulk Strewberry",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-lychee-sorbet-bulk",
+    label: "Lychee Sorbet Bulk",
     title: "Lychee Sorbet Bulk",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-coconut-bulk",
+    label: "Coconut Bulk",
     title: "Coconut Bulk",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-bulk-swiss-choco",
+    label: "Bulk Swiss Choco",
     title: "Bulk Swiss Choco",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
   },
   {
-    id: "/chapter/tub-mocha",
-    label: "Mocha Almond Fudge",
+    id: "/chapter/tub-bulk-vani",
+    label: "Bulk Vani",
     title: "Bulk Vani",
     description: "Robust coffee ice cream with almonds and fudge ribbons.",
     img: "/images/pop-8.jpg"
